@@ -55,6 +55,10 @@ body {
   align-items: center;
   padding: 0 16px 40px;
   overflow: hidden;
+  background-image: url('fonhero.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
 }
 
 .sound-btn {
@@ -1583,6 +1587,8 @@ body {
   }
 }
 
+
+
 </style>
 </head>
 <body>
@@ -1599,6 +1605,7 @@ body {
   </button> -->
   
   <img class="hero__decor" src="decor3.png" alt="">
+
 
   <div class="hero__top">
     <img src="left.png" alt="Михаил в детстве">
@@ -1627,7 +1634,7 @@ body {
 <section class="letter">
   <!-- <img class="letter__marker" src="marker.png" alt=""> -->
 
-  <h2 class="letter__title">Папа и мама!</h2>
+  <h2 class="letter__title">Мама и папа!</h2>
 
   <p class="letter__text">Мы женимся - и первыми хотим позвать Вас.</p>
 
@@ -1721,7 +1728,7 @@ body {
       <img class="place__img" src="place.webp" alt="">
     </div>
 
-    <p class="place__subtitle">Мы выбрали место, где будет <br> уютно, красиво и особенно по-домашнему.</p>
+    <p class="place__subtitle">Мы выбрали место, где будет <br> уютно И красиво.</p>
 
     <p class="place__wait">Ждём вас по адресу</p>
     <p class="place__address">Москва, Новомосковский административный округ, Филимоновский р-н, Квартал №101, ландшафтный парк усадьбы Валуево</p>
@@ -1917,8 +1924,8 @@ body {
         <label class="rsvp__radio"><input type="radio" name="dad-car" value="no"> Нет</label>
       </div>
 
-      <p class="rsvp__section-title">Музыкальные композиции, которые хотел бы услышать на празднике</p>
-      <input class="rsvp__music" type="text" name="dad-music" placeholder="Музыкальные композиции">
+      <!-- <p class="rsvp__section-title">Музыкальные композиции, которые хотел бы услышать на празднике</p>
+      <input class="rsvp__music" type="text" name="dad-music" placeholder="Музыкальные композиции"> -->
 
       <button class="rsvp__submit" type="submit">Отправить</button>
     </form>
@@ -1949,8 +1956,8 @@ body {
         <label class="rsvp__radio"><input type="radio" name="mom-car" value="no"> Нет</label>
       </div>
 
-      <p class="rsvp__section-title">Музыкальные композиции, которые хотела бы услышать на празднике</p>
-      <input class="rsvp__music" type="text" name="mom-music" placeholder="Музыкальные композиции">
+      <!-- <p class="rsvp__section-title">Музыкальные композиции, которые хотела бы услышать на празднике</p>
+      <input class="rsvp__music" type="text" name="mom-music" placeholder="Музыкальные композиции"> -->
 
       <button class="rsvp__submit" type="submit">Отправить</button>
     </form>
@@ -1985,13 +1992,25 @@ body {
   <p class="contacts__subtitle">Или хотите устроить сюрприз — <br> пишите, звоните, спрашивайте!</p>
   <!-- <p class="contacts__note">Если захотите устроить сюрприз или появятся вопросы — обращайтесь.</p> -->
 
-  <div class="contacts__card">
+    <div class="contacts__card">
     <h3 class="contacts__name">Елизавета Мирошниченко</h3>
     <a class="contacts__phone" href="tel:+79645948323">+7 964 594 8323</a>
     <a class="contacts__tg" href="https://t.me/chilleyeza" target="_blank" rel="noopener">@chilleyeza</a>
-
     <div class="contacts__socials">
       <a class="contacts__social" href="https://t.me/chilleyeza" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M21.5 4.5 3 11.7c-1 .4-1 1.5 0 1.8l4.6 1.5 1.7 5.2c.3.8 1.2.9 1.7.3l2.5-2.7 4.6 3.4c.7.5 1.7.1 1.9-.8l2.7-14.1c.2-1-.7-1.8-1.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8.5 15 19 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="contacts__card">
+    <h3 class="contacts__name">Витя Глушко</h3>
+    <a class="contacts__tg" href="https://t.me/Veter_Glushko" target="_blank" rel="noopener">@Veter_Glushko</a>
+    <div class="contacts__socials">
+      <a class="contacts__social" href="https://t.me/Veter_Glushko" target="_blank" rel="noopener" aria-label="Telegram">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M21.5 4.5 3 11.7c-1 .4-1 1.5 0 1.8l4.6 1.5 1.7 5.2c.3.8 1.2.9 1.7.3l2.5-2.7 4.6 3.4c.7.5 1.7.1 1.9-.8l2.7-14.1c.2-1-.7-1.8-1.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           <path d="M8.5 15 19 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
