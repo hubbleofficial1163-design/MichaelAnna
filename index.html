@@ -1570,6 +1570,19 @@ body {
   pointer-events: none;
 }
 
+/* Фиксируем мобильную ширину на десктопе и планшете */
+@media (min-width: 600px) {
+  html, body {
+    background: #EFE3E3;
+  }
+  .page {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #FAF2F2;
+    box-shadow: 0 0 40px rgba(0,0,0,.08);
+  }
+}
+
 </style>
 </head>
 <body>
