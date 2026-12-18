@@ -1100,6 +1100,7 @@ body {
 .rsvp__submit:active {
   opacity: .85;
 }
+
 /* ===== СЕКЦИЯ 11: ОБЩАЯ ГРУППА ===== */
 .group {
   width: 100%;
@@ -1286,8 +1287,8 @@ body {
   position: relative;
   background-image: url('fon.png');
   background-repeat: no-repeat;
-  background-position: center 40px; /* опустить вниз на 10px */
-  background-size: 100% auto; /* уменьшить до 90% ширины */
+  background-position: center 40px;
+  background-size: 100% auto;
   overflow: hidden;
 }
 
@@ -1298,7 +1299,6 @@ body {
   height: auto;
   margin-left: calc(50% - 50vw);
   pointer-events: none;
-  
 }
 
 .final__line--top {
@@ -1414,18 +1414,6 @@ body {
   margin-bottom: 4px;
 }
 
-.rsvp__deadline {
-  width: 100%;
-  text-align: left;
-  font-family: 'InterTight', system-ui, sans-serif;
-  font-weight: 300;
-  font-size: clamp(14px, 3.8vw, 16px);
-  line-height: 1.45;
-  color: #6B6B6B;
-  margin-top: 8px;
-  margin-bottom: 4px;
-}
-
 .rsvp__tabs {
   width: 100%;
   display: flex;
@@ -1475,7 +1463,6 @@ body {
   margin: 0;
   padding: 0;
 }
-
 
 .hero__ball {
   display: block;
@@ -1587,7 +1574,56 @@ body {
   }
 }
 
+/* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1.1s cubic-bezier(.22, 1, .36, 1),
+    transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
 
+.reveal-left {
+  transform: translateX(-48px);
+}
+
+.reveal-right {
+  transform: translateX(48px);
+}
+
+.reveal-scale {
+  transform: scale(.92);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Задержки для каскадного появления */
+.reveal-delay-1 { transition-delay: .12s; }
+.reveal-delay-2 { transition-delay: .24s; }
+.reveal-delay-3 { transition-delay: .36s; }
+.reveal-delay-4 { transition-delay: .48s; }
+.reveal-delay-5 { transition-delay: .60s; }
+
+/* Уважение к настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
 
 </style>
 </head>
@@ -1596,64 +1632,52 @@ body {
 
 <!-- ===== СЕКЦИЯ 1 ===== -->
 <section class="hero">
-  <!-- <button class="sound-btn" type="button" aria-label="Звук">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>
-    <img class="hero__decor" src="decor1.png" alt="">
-  </button> -->
-  
   <img class="hero__decor" src="decor3.png" alt="">
 
-
-  <div class="hero__top">
+  <div class="hero__top reveal reveal-left">
     <img src="left.png" alt="Михаил в детстве">
   </div>
 
-  <h1 class="hero__names">
+  <h1 class="hero__names reveal reveal-delay-1">
     <span>Михаил</span>
     <span class="hero__plus">+</span>
     <span>Анна</span>
   </h1>
 
-  <div class="hero__bottom">
+  <div class="hero__bottom reveal reveal-right reveal-delay-2">
     <img src="right.png" alt="Анна в детстве">
   </div>
 
-  <div class="hero__text">
+  <div class="hero__text reveal reveal-delay-3">
     <p class="hero__question">Узнаёте этих детишек?</p>
     <p class="hero__answer">Да-да, это мы</p>
     <p class="hero__desc">Время летит так быстро... Мы выросли, и теперь готовы создать свою семью. И нам невероятно хочется, чтобы в этот важный день рядом были те, кто был с нами в самые тёплые моменты жизни.</p>
   </div>
 
-    <img class="hero__line" src="line.png" alt="">
+  <img class="hero__line" src="line.png" alt="">
 </section>
 
 <!-- ===== СЕКЦИЯ 2 ===== -->
 <section class="letter">
-  <!-- <img class="letter__marker" src="marker.png" alt=""> -->
+  <h2 class="letter__title reveal">Мама и папа!</h2>
 
-  <h2 class="letter__title">Мама и папа!</h2>
+  <p class="letter__text reveal reveal-delay-1">Мы женимся - и первыми хотим позвать Вас.</p>
 
-  <p class="letter__text">Мы женимся - и первыми хотим позвать Вас.</p>
-
-  <div class="letter__photo">
+  <div class="letter__photo reveal reveal-scale reveal-delay-2">
     <img src="center.png" alt="Михаил и Анна">
-    <!-- <p class="letter__caption">Михаил + Анна</p> -->
   </div>
 
-  <p class="letter__outro">Мы с радостью приглашаем вас стать частью нового воспоминания – нашей свадьбы.</p>
+  <p class="letter__outro reveal reveal-delay-3">Мы с радостью приглашаем вас стать частью нового воспоминания – нашей свадьбы.</p>
   <img class="letter__line" src="line.png" alt="">
 </section>
 
 <!-- ===== СЕКЦИЯ 3: КАЛЕНДАРЬ ===== -->
 <section class="calendar">
-  <h2 class="calendar__title">Отметьте в своём календаре день, когда родится новая семья</h2>
+  <h2 class="calendar__title reveal">Отметьте в своём календаре день, когда родится новая семья</h2>
 
-  <p class="calendar__month">Июль 2027</p>
+  <p class="calendar__month reveal reveal-delay-1">Июль 2027</p>
 
-  <div class="calendar__grid">
+  <div class="calendar__grid reveal reveal-scale reveal-delay-2">
     <div class="calendar__dow">Пн</div>
     <div class="calendar__dow">Вт</div>
     <div class="calendar__dow">Ср</div>
@@ -1702,33 +1726,31 @@ body {
     <div class="calendar__day">31</div>
     <div class="calendar__day calendar__day--empty">.</div>
   </div>
-
-  <!-- <p class="calendar__note">день, к которому мы шли<br>и ждали с нетерпением</p> -->
 </section>
 
 <!-- ===== СЕКЦИЯ 4: ИСТОРИЯ ===== -->
 <section class="story">
-  <div class="story__top">
+  <div class="story__top reveal reveal-left">
     <h2 class="story__title">Когда всё только начиналось...</h2>
     <img class="story__img" src="story.webp" alt="">
   </div>
 
-  <div class="story__text">
+  <div class="story__text reveal reveal-delay-1">
     <p>Наша история началась два года назад. За это время мы прошли вместе через множество приключений и счастливых моментов. Наши отношения развивались и крепли с каждым днём. Мы вместе путешествовали, поддерживали друг друга в трудные времена и радовались общим победам.</p>
     <p>С каждым годом наша любовь становилась всё сильнее, и теперь мы готовы сделать следующий шаг. Мы счастливы разделить этот особенный момент с вами и надеемся, что вы станете частью нашей дальнейшей истории.</p>
   </div>
-    <img class="story__line" src="line.png" alt="">
+  <img class="story__line" src="line.png" alt="">
 </section>
 
 <!-- ===== СЕКЦИЯ 5: МЕСТО ===== -->
 <section class="place">
-  <div class="place__card">
+  <div class="place__card reveal reveal-scale">
     <div class="place__top">
       <h2 class="place__title">Место, где будет ещё одно важное воспоминание</h2>
       <img class="place__img" src="place.webp" alt="">
     </div>
 
-    <p class="place__subtitle">Мы выбрали место, где будет <br> уютно И красиво.</p>
+    <p class="place__subtitle">Мы выбрали место, где будет <br> уютно и красиво.</p>
 
     <p class="place__wait">Ждём вас по адресу</p>
     <p class="place__address">Москва, Новомосковский административный округ, Филимоновский р-н, Квартал №101, ландшафтный парк усадьбы Валуево</p>
@@ -1741,11 +1763,11 @@ body {
 
 <!-- ===== СЕКЦИЯ 6: РАСПИСАНИЕ ===== -->
 <section class="schedule">
-  <h2 class="schedule__title">Как пройдёт наш день</h2>
-  <p class="schedule__subtitle">Не просто план дня, а моменты, которые мы хотим разделить с вами.</p>
+  <h2 class="schedule__title reveal">Как пройдёт наш день</h2>
+  <p class="schedule__subtitle reveal reveal-delay-1">Не просто план дня, а моменты, которые мы хотим разделить с вами.</p>
 
   <div class="schedule__list">
-    <div class="schedule__item">
+    <div class="schedule__item reveal reveal-delay-1">
       <div class="schedule__head">
         <div class="schedule__info">
           <span class="schedule__time">16:00</span>
@@ -1756,7 +1778,7 @@ body {
       <div class="schedule__desc"><div class="schedule__desc-inner">Собираясь на мероприятие, просим взять с собой ваши прекрасные улыбки и хорошее настроение</div></div>
     </div>
 
-    <div class="schedule__item">
+    <div class="schedule__item reveal reveal-delay-2">
       <div class="schedule__head">
         <div class="schedule__info">
           <span class="schedule__time">16:30</span>
@@ -1767,7 +1789,7 @@ body {
       <div class="schedule__desc"><div class="schedule__desc-inner">Самый трогательный момент дня — начало нашей общей истории.</div></div>
     </div>
 
-    <div class="schedule__item">
+    <div class="schedule__item reveal reveal-delay-3">
       <div class="schedule__head">
         <div class="schedule__info">
           <span class="schedule__time">17:00</span>
@@ -1778,7 +1800,7 @@ body {
       <div class="schedule__desc"><div class="schedule__desc-inner">Праздничный ужин, поздравления и много тёплых слов.</div></div>
     </div>
 
-    <div class="schedule__item">
+    <div class="schedule__item reveal reveal-delay-4">
       <div class="schedule__head">
         <div class="schedule__info">
           <span class="schedule__time">20:00</span>
@@ -1789,18 +1811,7 @@ body {
       <div class="schedule__desc"><div class="schedule__desc-inner">Сладкий момент, который мы разделим вместе с вами.</div></div>
     </div>
 
-    <!-- <div class="schedule__item">
-      <div class="schedule__head">
-        <div class="schedule__info">
-          <span class="schedule__time">22:30</span>
-          <span class="schedule__event">Фейерверк</span>
-        </div>
-        <span class="schedule__icon" aria-hidden="true"></span>
-      </div>
-      <div class="schedule__desc"><div class="schedule__desc-inner">Яркое завершение вечера под открытым небом.</div></div>
-    </div> -->
-
-    <div class="schedule__item">
+    <div class="schedule__item reveal reveal-delay-5">
       <div class="schedule__head">
         <div class="schedule__info">
           <span class="schedule__time">23:00</span>
@@ -1815,14 +1826,14 @@ body {
 
 <!-- ===== СЕКЦИЯ 7: ДРЕСС-КОД ===== -->
 <section class="dress">
-  <div class="dress__top">
+  <div class="dress__top reveal reveal-right">
     <h2 class="dress__title">Дресс-код</h2>
     <img class="dress__img" src="dress.png" alt="">
   </div>
 
-  <p class="dress__subtitle">Важная деталь</p>
+  <p class="dress__subtitle reveal reveal-delay-1">Важная деталь</p>
 
-  <div class="dress__text">
+  <div class="dress__text reveal reveal-delay-2">
     <p>Дорогие девушки, просим вас не выбирать <br> белый и молочный — в этот день они предназначены невесте.</p>
     <p>Дорогие мужчины, просим обойтись без коричневого.</p>
   </div>
@@ -1832,9 +1843,9 @@ body {
 <section class="timer">
   <img class="timer__img" src="timer.webp" alt="">
 
-  <h2 class="timer__title">Совсем скоро...</h2>
+  <h2 class="timer__title reveal">Совсем скоро...</h2>
 
-  <div class="timer__countdown">
+  <div class="timer__countdown reveal reveal-scale reveal-delay-1">
     <div class="timer__unit">
       <span class="timer__num" id="days">01</span>
       <span class="timer__label">день</span>
@@ -1853,33 +1864,33 @@ body {
     </div>
   </div>
 
-  <p class="timer__subtitle">До дня, который станет началом нового «мы»</p>
+  <p class="timer__subtitle reveal reveal-delay-2">До дня, который станет началом нового «мы»</p>
 
-  <img class="timer__img-bottom" src="pare.png" alt="">
+  <img class="timer__img-bottom reveal reveal-fade reveal-delay-3" src="pare.png" alt="">
 </section>
 
 <!-- ===== СЕКЦИЯ 9: ПОЖЕЛАНИЯ ===== -->
 <section class="wishes">
   <div class="wishes__inner">
-    <h2 class="wishes__title">Наши тёплые пожелания</h2>
+    <h2 class="wishes__title reveal">Наши тёплые пожелания</h2>
 
-    <p class="wishes__text">Мы хотим, чтобы этот день стал не только началом нашей семьи, но и тёплым воспоминанием для каждого из вас.</p>
+    <p class="wishes__text reveal reveal-delay-1">Мы хотим, чтобы этот день стал не только началом нашей семьи, но и тёплым воспоминанием для каждого из вас.</p>
 
-    <div class="wishes__note">
+    <div class="wishes__note reveal reveal-delay-2">
       <svg class="wishes__icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2 4 12l8 10 8-10-8-10z" fill="currentColor"/>
       </svg>
       <p class="wishes__note-text">Если вы задумались о подарке – самым приятным для нас будет «букет» в конверте. Такой подарок точно не завянет и поможет воплотить наши мечты в жизнь.</p>
     </div>
 
-    <div class="wishes__note">
+    <div class="wishes__note reveal reveal-delay-3">
       <svg class="wishes__icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2 4 12l8 10 8-10-8-10z" fill="currentColor"/>
       </svg>
       <p class="wishes__note-text">Формат нашего торжества не предполагает детской зоны, и мы хотим, чтобы каждый мог спокойно отдохнуть и повеселиться. Поэтому будем признательны, если мамы и папы оставят деток дома в надёжных руках.</p>
     </div>
 
-    <p class="wishes__final">Спасибо за понимание и поддержку! Ваше присутствие – лучший подарок для нас</p>
+    <p class="wishes__final reveal reveal-delay-4">Спасибо за понимание и поддержку! Ваше присутствие – лучший подарок для нас</p>
 
     <img class="wishes__line" src="line.png" alt="">
   </div>
@@ -1887,7 +1898,7 @@ body {
 
 <!-- ===== СЕКЦИЯ 10: RSVP ===== -->
 <section class="rsvp">
-  <div class="rsvp__card">
+  <div class="rsvp__card reveal reveal-scale">
     <img class="rsvp__img" src="rsvp.png" alt="">
 
     <h2 class="rsvp__title">Вопросы для Вас</h2>
@@ -1924,9 +1935,6 @@ body {
         <label class="rsvp__radio"><input type="radio" name="dad-car" value="no"> Нет</label>
       </div>
 
-      <!-- <p class="rsvp__section-title">Музыкальные композиции, которые хотел бы услышать на празднике</p>
-      <input class="rsvp__music" type="text" name="dad-music" placeholder="Музыкальные композиции"> -->
-
       <button class="rsvp__submit" type="submit">Отправить</button>
     </form>
 
@@ -1956,9 +1964,6 @@ body {
         <label class="rsvp__radio"><input type="radio" name="mom-car" value="no"> Нет</label>
       </div>
 
-      <!-- <p class="rsvp__section-title">Музыкальные композиции, которые хотела бы услышать на празднике</p>
-      <input class="rsvp__music" type="text" name="mom-music" placeholder="Музыкальные композиции"> -->
-
       <button class="rsvp__submit" type="submit">Отправить</button>
     </form>
   </div>
@@ -1966,7 +1971,7 @@ body {
 
 <!-- ===== СЕКЦИЯ 11: ОБЩАЯ ГРУППА ===== -->
 <section class="group">
-  <div class="group__card">
+  <div class="group__card reveal reveal-scale">
     <h2 class="group__title">Наша общая группа</h2>
 
     <p class="group__text">
@@ -1982,17 +1987,15 @@ body {
 </section>
 
 <!-- ===== СЕКЦИЯ 12: КОНТАКТЫ ===== -->
-<!-- ===== СЕКЦИЯ 12: КОНТАКТЫ ===== -->
 <section class="contacts">
-  <div class="contacts__top">
+  <div class="contacts__top reveal reveal-left">
     <h2 class="contacts__title">Если у вас остались вопросы</h2>
     <img class="contacts__img" src="contacts.webp" alt="">
   </div>
 
-  <p class="contacts__subtitle">Или хотите устроить сюрприз — <br> пишите, звоните, спрашивайте!</p>
-  <!-- <p class="contacts__note">Если захотите устроить сюрприз или появятся вопросы — обращайтесь.</p> -->
+  <p class="contacts__subtitle reveal reveal-delay-1">Или хотите устроить сюрприз — <br> пишите, звоните, спрашивайте!</p>
 
-    <div class="contacts__card">
+  <div class="contacts__card reveal reveal-delay-2">
     <h3 class="contacts__name">Елизавета Мирошниченко</h3>
     <a class="contacts__phone" href="tel:+79645948323">+7 964 594 8323</a>
     <a class="contacts__tg" href="https://t.me/chilleyeza" target="_blank" rel="noopener">@chilleyeza</a>
@@ -2006,9 +2009,11 @@ body {
     </div>
   </div>
 
-  <div class="contacts__card">
+  <div class="contacts__card reveal reveal-delay-3">
     <h3 class="contacts__name">Витя Глушко</h3>
+    <a class="contacts__phone" href="">Наш ведущий</a>
     <a class="contacts__tg" href="https://t.me/Veter_Glushko" target="_blank" rel="noopener">@Veter_Glushko</a>
+    
     <div class="contacts__socials">
       <a class="contacts__social" href="https://t.me/Veter_Glushko" target="_blank" rel="noopener" aria-label="Telegram">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -2022,16 +2027,14 @@ body {
 
 <!-- ===== СЕКЦИЯ 13: ФИНАЛЬНАЯ ===== -->
 <section class="final">
-  <!-- <img class="final__line final__line--top" src="line.png" alt=""> -->
+  <h2 class="final__title reveal">Спасибо, что вы с нами</h2>
 
-  <h2 class="final__title">Спасибо, что вы с нами</h2>
-
-  <p class="final__text">
+  <p class="final__text reveal reveal-delay-1">
     Было бы здорово провести этот день вместе с вами.<br>
     Спасибо, что были частью наших детских воспоминаний — и теперь будете частью взрослой сказки.
   </p>
 
-  <div class="final__collage">
+  <div class="final__collage reveal reveal-scale reveal-delay-2">
     <div class="final__top">
       <span class="final__name final__name--left"></span>
       <img class="final__photo final__photo--top" src="left1.png" alt="">
@@ -2044,8 +2047,6 @@ body {
       <span class="final__name final__name--right"></span>
     </div>
   </div>
-
-  <!-- <img class="final__line final__line--bottom" src="line.png" alt=""> -->
 </section>
 
 </div>
@@ -2099,6 +2100,32 @@ document.querySelectorAll('.rsvp__form').forEach(form => {
     alert('Спасибо! Ваши ответы отправлены.');
   });
 });
+
+(function () {
+  const elements = document.querySelectorAll('.reveal');
+  if (!elements.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // анимация только один раз
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '0px 0px -8% 0px',
+    threshold: 0.12
+  });
+
+  elements.forEach(el => observer.observe(el));
+})();
 </script>
 
 </body>
