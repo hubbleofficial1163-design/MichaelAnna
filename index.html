@@ -2094,12 +2094,12 @@ document.querySelectorAll('.rsvp__tab').forEach(tab => {
   });
 });
 
-document.querySelectorAll('.rsvp__form').forEach(form => {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    alert('Спасибо! Ваши ответы отправлены.');
-  });
-});
+// document.querySelectorAll('.rsvp__form').forEach(form => {
+//   form.addEventListener('submit', e => {
+//     e.preventDefault();
+//     alert('Спасибо! Ваши ответы отправлены.');
+//   });
+// });
 
 (function () {
   const elements = document.querySelectorAll('.reveal');
@@ -2126,6 +2126,123 @@ document.querySelectorAll('.rsvp__form').forEach(form => {
 
   elements.forEach(el => observer.observe(el));
 })();
+
+// ==============================================
+// RSVP — ПАПА И МАМА
+// ==============================================
+
+const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbycf8nCSfJzwa7DtPo5h6Iqa4Mn9L4FuIEyCt0JDi2YwbNfl1FE6ZM6e9Y9oRQNlRLL/exec';
+
+function rsvpShowLoading() {
+  const el = document.createElement('div');
+  el.id = 'rsvpLoading';
+  el.style.cssText = `
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; font-family: 'InterTight', system-ui, sans-serif;
+  `;
+  el.innerHTML = `
+    <div style="background:#fff;border-radius:16px;padding:28px 32px;text-align:center;">
+      <div style="width:44px;height:44px;border:3px solid #eee;border-top-color:#E23B3B;border-radius:50%;margin:0 auto 14px;animation:rsvpSpin 1s linear infinite;"></div>
+      <p style="margin:0;font-size:15px;color:#4a4a4a;">Отправка ответа...</p>
+    </div>
+  `;
+  document.body.appendChild(el);
+
+  if (!document.getElementById('rsvpSpinStyle')) {
+    const s = document.createElement('style');
+    s.id = 'rsvpSpinStyle';
+    s.textContent = '@keyframes rsvpSpin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(s);
+  }
+  return el;
+}
+
+function rsvpShowResult(title, message, isError) {
+  const el = document.createElement('div');
+  el.id = 'rsvpResult';
+  el.style.cssText = `
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10000; font-family: 'InterTight', system-ui, sans-serif;
+  `;
+  el.innerHTML = `
+    <div style="background:#fff;border-radius:16px;padding:28px 32px;max-width:340px;width:88%;text-align:center;">
+      <div style="font-size:32px;color:${isError ? '#c62828' : '#2e7d32'};margin-bottom:10px;">${isError ? '✕' : '✓'}</div>
+      <h3 style="margin:0 0 8px;font-size:20px;color:#1a1a1a;">${title}</h3>
+      <p style="margin:0 0 18px;font-size:15px;color:#555;line-height:1.45;">${message}</p>
+      <button type="button" style="background:#f5f5f5;border:none;border-radius:40px;padding:10px 28px;font-size:15px;cursor:pointer;">Закрыть</button>
+    </div>
+  `;
+  document.body.appendChild(el);
+  el.querySelector('button').addEventListener('click', () => el.remove());
+  el.addEventListener('click', e => { if (e.target === el) el.remove(); });
+}
+
+document.querySelectorAll('.rsvp__form').forEach(form => {
+  if (!['dad', 'mom'].includes(form.dataset.form)) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const source = form.dataset.form;
+    const label = source === 'dad' ? 'Папа' : 'Мама';
+
+    const fd = new FormData(form);
+
+    const payload = {
+      source: label,
+      attendance: fd.get(source + '-attend') || '',
+      dish: fd.get(source + '-dish') || '',
+      transfer: fd.get(source + '-transfer') || '',
+      car: fd.get(source + '-car') || ''
+    };
+
+    if (!payload.attendance) {
+      rsvpShowResult('Ошибка', 'Пожалуйста, выберите, сможете ли вы присутствовать', true);
+      return;
+    }
+
+    const submitBtn = form.querySelector('.rsvp__submit');
+    const originalText = submitBtn ? submitBtn.textContent : 'Отправить';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+    }
+
+    const loading = rsvpShowLoading();
+
+    try {
+      const body = new URLSearchParams();
+      Object.entries(payload).forEach(([k, v]) => body.append(k, v));
+
+      const res = await fetch(RSVP_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+      const result = await res.json();
+
+      loading.remove();
+
+      if (result.result === 'success') {
+        rsvpShowResult('Ответ отправлен!', 'Спасибо, что ответили. Будем ждать вас на свадьбе!', false);
+        form.reset();
+      } else {
+        throw new Error(result.message || 'Ошибка отправки');
+      }
+    } catch (err) {
+      loading.remove();
+      rsvpShowResult('Ошибка', err.message || 'Не удалось отправить. Попробуйте ещё раз.', true);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
+  });
+});
+
 </script>
 
 </body>
