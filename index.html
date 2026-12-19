@@ -1664,7 +1664,7 @@ body {
   <p class="letter__text reveal reveal-delay-1">Мы женимся - и первыми хотим позвать Вас.</p>
 
   <div class="letter__photo reveal reveal-scale reveal-delay-2">
-    <img src="center.png" alt="Михаил и Анна">
+    <img src="center2.png" alt="Михаил и Анна">
   </div>
 
   <p class="letter__outro reveal reveal-delay-3">Мы с радостью приглашаем вас стать частью нового воспоминания – нашей свадьбы.</p>
@@ -2226,7 +2226,7 @@ document.querySelectorAll('.rsvp__form').forEach(form => {
       loading.remove();
 
       if (result.result === 'success') {
-        rsvpShowResult('Ответ отправлен!', 'Спасибо, что ответили. Будем ждать вас на свадьбе!', false);
+        rsvpShowResult('Ответ отправлен!', 'Спасибо, что ответили!', false);
         form.reset();
       } else {
         throw new Error(result.message || 'Ошибка отправки');
