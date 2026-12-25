@@ -1911,6 +1911,9 @@ body {
 
     <!-- Анкета для папы -->
     <form class="rsvp__form" data-form="dad" hidden>
+      <p class="rsvp__label">Папа, напиши свое имя<span class="rsvp__stars">*</span></p>
+      <input class="rsvp__input" type="text" name="dad-name" placeholder="Имя и отчество" autocomplete="name" required>
+
       <p class="rsvp__label">Папа, подтвердишь присутствие? <span class="rsvp__stars">*</span></p>
       <div class="rsvp__radio-group">
         <label class="rsvp__radio"><input type="radio" name="dad-attend" value="yes"> Да, приду</label>
@@ -1940,6 +1943,10 @@ body {
 
     <!-- Анкета для мамы -->
     <form class="rsvp__form" data-form="mom" hidden>
+
+      <p class="rsvp__label">Мама, напиши свое имя<span class="rsvp__stars">*</span></p>
+      <input class="rsvp__input" type="text" name="mom-name" placeholder="Имя и отчество" autocomplete="name" required>
+
       <p class="rsvp__label">Мама, подтвердишь присутствие? <span class="rsvp__stars">*</span></p>
       <div class="rsvp__radio-group">
         <label class="rsvp__radio"><input type="radio" name="mom-attend" value="yes"> Да, приду</label>
@@ -2192,11 +2199,17 @@ document.querySelectorAll('.rsvp__form').forEach(form => {
 
     const payload = {
       source: label,
+      name: (fd.get(source + '-name') || '').trim(),
       attendance: fd.get(source + '-attend') || '',
       dish: fd.get(source + '-dish') || '',
       transfer: fd.get(source + '-transfer') || '',
       car: fd.get(source + '-car') || ''
     };
+
+    if (!payload.name) {
+      rsvpShowResult('Ошибка', 'Пожалуйста, укажите имя', true);
+      return;
+    }
 
     if (!payload.attendance) {
       rsvpShowResult('Ошибка', 'Пожалуйста, выберите, сможете ли вы присутствовать', true);
